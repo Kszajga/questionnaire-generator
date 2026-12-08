@@ -1,0 +1,29 @@
+{
+  "name": "questionnaire-generator",
+  "version": "1.0.0",
+  "description": "Ingyenesen üzemeltethető kérdőív-generátor (Cloudflare Workers + D1)",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "wrangler dev",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
+    "db:migrate:local": "wrangler d1 migrations apply questionnaire-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply questionnaire-db --remote",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/qrcode": "^1.5.6",
+    "preact": "^11.3.0",
+    "qrcode": "^1.5.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "wrangler": "^4.171.1"
+  },
+  "private": true,
+  "type": "module"
+}
